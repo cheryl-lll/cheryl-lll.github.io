@@ -1,6 +1,6 @@
 /**
  * Cheryl's Personal Portfolio - JavaScript
- * Interactive Features, Themes & Animations
+ * Interactive Features, Themes (Macaron Pink, Cinnamoroll Cloud, Dreamy Night)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,23 +10,49 @@ document.addEventListener('DOMContentLoaded', () => {
     yearElement.textContent = new Date().getFullYear();
   }
 
-  // 2. Theme Toggle (Light / Dark Mode)
+  // 2. Theme Toggle (Baby Macaron Pink 🎀 -> Cinnamoroll Cloud ☁️ -> Dreamy Night 🌙)
   const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  const themeLabel = document.getElementById('theme-label');
   const htmlRoot = document.documentElement;
 
-  // Determine initial theme: localStorage > OS preference > dark
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-  
-  htmlRoot.setAttribute('data-theme', initialTheme);
+  const themes = [
+    { id: 'macaron', name: 'Baby Pink', icon: '🎀' },
+    { id: 'cinnamoroll', name: 'Cinnamoroll', icon: '☁️' },
+    { id: 'dark', name: 'Night', icon: '🌙' }
+  ];
+
+  function updateThemeUI(themeId) {
+    const currentThemeObj = themes.find(t => t.id === themeId) || themes[0];
+    htmlRoot.setAttribute('data-theme', currentThemeObj.id);
+    localStorage.setItem('theme', currentThemeObj.id);
+
+    // Determine the next theme for button label
+    const currentIndex = themes.findIndex(t => t.id === currentThemeObj.id);
+    const nextIndex = (currentIndex + 1) % themes.length;
+    const nextThemeObj = themes[nextIndex];
+
+    if (themeIcon) {
+      themeIcon.textContent = currentThemeObj.icon;
+    }
+    if (themeLabel) {
+      themeLabel.textContent = currentThemeObj.name;
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('title', `Current: ${currentThemeObj.name}. Click to switch to ${nextThemeObj.name} ${nextThemeObj.icon}`);
+    }
+  }
+
+  // Load saved theme or default to baby macaron pink
+  const savedTheme = localStorage.getItem('theme') || 'macaron';
+  updateThemeUI(savedTheme);
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const currentTheme = htmlRoot.getAttribute('data-theme');
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      htmlRoot.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('theme', nextTheme);
+      const currentTheme = htmlRoot.getAttribute('data-theme') || 'macaron';
+      const currentIndex = themes.findIndex(t => t.id === currentTheme);
+      const nextIndex = (currentIndex + 1) % themes.length;
+      updateThemeUI(themes[nextIndex].id);
     });
   }
 
@@ -53,17 +79,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const typewriterElement = document.getElementById('typewriter');
   if (typewriterElement) {
     const words = [
-      'Web Design Enthusiast',
-      'Creative Problem Solver',
-      'Lifelong Learner',
-      'Front-End Explorer'
+      'Baby Macaron Pink Aesthetic 🎀',
+      'Cinnamoroll Cloud Dreams ☁️',
+      'Creative Web Explorer ✨',
+      'Front-End & UI Design 💻',
+      'Sweet Code & Pastel Vibes 🌸'
     ];
 
     let wordIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
-    const typingSpeed = 100;
-    const deletingSpeed = 50;
+    const typingSpeed = 90;
+    const deletingSpeed = 45;
     const delayBetweenWords = 1800;
 
     function type() {
